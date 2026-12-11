@@ -159,8 +159,69 @@ body { background: var(--bloom-canvas); }
 .scopeButton { display: inline-flex; gap: 6px; align-items: center; border: 0; background: none; color: var(--accent); border-radius: 8px; padding: 0 5px; white-space: nowrap; }
 .scopeButton .icon { width: 17px; height: 17px; }
 .scopeButton[aria-pressed="true"] { background: var(--soft); font-weight: 650; }
-.shelfCount { min-height: 42px; margin: 0 0 4px; color: var(--muted); font-size: 13px; }
-.shelfCount .plain { min-height: 44px; }
+/* Compact shelf header */
+#app:has(> main.home) > header {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(83px + env(safe-area-inset-top, 0px));
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+#app:has(> main.home) > header button {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  inset-inline-end: clamp(19px, 5.5vw, 36px);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  pointer-events: auto;
+}
+#app:has(> main.home) > header .brand {
+  font-size: 28px;
+  letter-spacing: -1.7px;
+}
+#app:has(> main.home) > header .leaf {
+  width: 112px;
+  opacity: .48;
+}
+#app > main.home {
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+}
+.shelfHeadline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 16px;
+  min-height: 42px;
+  padding-inline-end: 66px;
+}
+.shelfHeadline h1 {
+  margin: 0;
+  color: var(--ink);
+  font: clamp(30px, 7.8vw, 42px)/1.14 var(--bloom-serif);
+  letter-spacing: -.048em;
+}
+.shelfHeadlineMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 30px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.shelfHeadlineMeta .plain {
+  min-height: 44px;
+  margin-block: -3px;
+  font-weight: 600;
+}
+.home .shelfControls {
+  padding: 0 0 2px;
+  margin: 0 0 12px;
+}
 .shelf { margin: 0 -7px 23px; }
 .shelf .items { padding: 0 7px; align-items: start; gap: clamp(9px,3vw,23px); }
 .shelfCell { min-width: 0; }
@@ -613,7 +674,7 @@ function home() {
   const rows=shelfRows(ids, 'Books', reorder);
   const shelf=rows.map(row=>`<div class="shelf ${reorder?'reorder':''}"><div class="items">${row.ids.map(id=>id===null?displayAdd:`<div class="shelfCell">${shelfTile(shelfItem(id))}${reorder?`<div class="move">${btn('move','↑','plain',`data-id="${E(id)}" data-v="-1" aria-label="Move item earlier" ${ids[0]===id?'disabled':''}`)}${btn('move','↓','plain',`data-id="${E(id)}" data-v="1" aria-label="Move item later" ${ids.at(-1)===id?'disabled':''}`)}</div>`:''}</div>`).join('')}</div><div class="ledge" aria-hidden="true"></div></div>`).join('');
   const list=ids.map(shelfItem).map(collectionRow).join('')||empty(shelfView==='Recent'?'Recently opened items appear here.':'Star an item to find it here.');
-  m.innerHTML=`${folioHeading(notes?'Notes':'My bookshelf')}${shelfControls(notes)}<div class="row shelfCount"><span>${ids.length} ${ids.length===1?label:label+'s'}</span>${rowControls}</div>${fullShelf?shelf:list}`;
+  m.innerHTML=`<div class="shelfHeadline"><h1>${notes?'Notes':'My bookshelf'}</h1><div class="shelfHeadlineMeta"><span>${ids.length} ${ids.length===1?label:label+'s'}</span>${rowControls}</div></div>${shelfControls(notes)}${fullShelf?shelf:list}`;
 }
 function addMenu() {
   const options = [
