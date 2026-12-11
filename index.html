@@ -255,15 +255,10 @@ body { background: var(--bloom-canvas); }
 .cover.textile:before{z-index:-1;inset:0;border:0;background:repeating-linear-gradient(0deg,transparent 0 1px,#fff2 1px 2px,transparent 2px 3px),repeating-linear-gradient(90deg,transparent 0 1px,#0002 1px 2px,transparent 2px 3px);opacity:.45;mix-blend-mode:soft-light}
 .cover.textile:after{left:5%;border-color:#0003}
 .cover.textile .elastic{right:8%;width:4%;background:#0002}
-.cover.textile{container-type:inline-size}
-.cover.textile .fabricBand{position:absolute;left:0;right:0;top:58%;bottom:17%;background:#f4f0e4;color:#2e3432;display:flex;align-items:center;padding:5% 9% 5% 12%;font:normal 12cqw/1.15 Georgia,'Songti SC',serif;overflow:hidden}
-.cover.textile .fabricBand span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
-#app .entry .fabricBand{display:none}
 .fabricChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .fabricChoice{border:1px solid var(--line);padding:7px;background:none;border-radius:7px;min-width:0;text-align:start;color:var(--ink)}
 .fabricChoice.on{outline:2px solid var(--accent);outline-offset:1px}
 .fabricChoice .cover{margin:0;width:100%;min-width:0;aspect-ratio:.85}
-.fabricChoice .fabricBand{display:none}
 .fabricChoice small{display:block;margin-top:6px;font-size:11px}
 .fabricChoice[data-v="classic"]{display:grid;place-content:center;min-height:90px;text-align:center}
 .bookProgress{margin:16px 0 0}
@@ -288,13 +283,11 @@ body { background: var(--bloom-canvas); }
 .captureReview{margin-top:12px}
 .bookActions{grid-template-columns:minmax(0,1fr) max-content}
 .bookFront .cover.textile{aspect-ratio:.74}
-.collectionPreview .fabricBand{display:none}
 .fabricChoice .cover{min-height:65px}
 .fabricChoice small{font-size:12px}
 .manageRow{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .manageRow h3{overflow-wrap:anywhere}
 .manageRow .resultCover,.manageRow .resultCover .cover,.manageRow .resultCover .loosecover{width:42px;min-width:0;margin:0}
-.manageRow .resultCover .fabricBand{display:none}
 .dangerAction{color:#873d41;min-height:44px}
 .dangerConfirm{background:#873d41}
 .removalDetail{margin:10px 0 14px}
@@ -324,7 +317,7 @@ function textileCover(o,n){
  const wave='<g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"><path d="M-22 9Q4 25 32 12T88 12T143 12M-25 43Q0 29 29 44T81 44T139 44M-15 71Q6 87 34 71T90 71T145 71M-15 106Q10 89 40 105T96 105T143 105M-15 139Q9 153 38 138T90 138T144 138"/></g>';
  const pebble='<g fill="currentColor">'+[[9,13,15,12,-25],[44,9,17,23,20],[83,13,16,11,15],[17,49,20,14,-35],[59,48,16,19,35],[96,52,17,26,-15],[4,91,15,17,25],[44,85,20,14,-15],[72,101,14,20,30],[24,121,15,21,20],[98,136,19,15,-20],[46,151,16,13,15]].map(([x,y,rx,ry,a])=>`<path d="M${x-rx} ${y} Q${x-rx} ${y-ry} ${x} ${y-ry} Q${x+rx} ${y-ry-3} ${x+rx} ${y} Q${x+rx-1} ${y+ry} ${x} ${y+ry} Q${x-rx-4} ${y+ry-1} ${x-rx} ${y}Z" transform="rotate(${a} ${x} ${y})"/>`).join('')+'</g>';
  const flower='<g fill="currentColor">'+[[25,34,1],[95,105,.8],[10,136,.55]].map(([x,y,z])=>`<g transform="translate(${x} ${y}) scale(${z})">${[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-15" rx="10" ry="18" transform="rotate(${a})"/>`).join('')}<circle r="6" fill="${base}"/></g>`).join('')+'</g>';
- return `<div class="cover textile ${n?'notebook':''}" role="img" aria-label="${E(n?o.name:o.title)}" style="--cover:${base};--ci:${ink}"><svg class="fabric" viewBox="0 0 100 145" preserveAspectRatio="xMidYMid slice" style="color:${ink}" aria-hidden="true">${({branch,wave,pebble,flower})[kind]}</svg>${n?'<span class="elastic"></span>':''}<div class="fabricBand"><span dir="auto">${E(n?(o.name||'Untitled notebook'):(coverTitle(o)||o.title||'Untitled book'))}</span></div></div>`;
+ return `<div class="cover textile ${n?'notebook':''}" role="img" aria-label="${E(n?o.name:o.title)}" style="--cover:${base};--ci:${ink}"><svg class="fabric" viewBox="0 0 100 145" preserveAspectRatio="xMidYMid slice" style="color:${ink}" aria-hidden="true">${({branch,wave,pebble,flower})[kind]}</svg>${n?'<span class="elastic"></span>':''}</div>`;
 }
 function cover(o,n,force=false){
  if(n||!force||o.fabricStyle&&o.fabricStyle!=='classic'){const fabric=textileCover(o,n);if(fabric)return fabric;}
